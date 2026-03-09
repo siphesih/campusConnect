@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Create Support Ticket — SpecCon</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#96a0ad;
+      --accent1:#f6b756;
+      --accent2:#2b59e6;
+      --soft-shadow:0 8px 30px rgba(22,44,80,0.06);
+      --card-radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#fbfbfd);
+      color:#122034;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Topbar */
+    .topbar{
+      height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 28px;
+      border-bottom:1px solid rgba(18,32,52,0.04);
+      background:#fff;
+    }
+    .logo img{height:40px;}
+    .top-actions{display:flex;align-items:center;gap:16px;font-weight:600;color:#8b97a6;}
+    .user{
+      width:38px;height:38px;border-radius:50%;
+      background:#f9fafc;border:1px solid rgba(18,32,52,0.1);
+      display:flex;align-items:center;justify-content:center;
+    }
+
+    /* Main layout */
+    .page{max-width:900px;margin:32px auto;padding:0 20px 80px;}
+    .back{display:inline-flex;align-items:center;gap:8px;color:#6b7280;font-weight:600;cursor:pointer;margin-bottom:18px;}
+    .back svg{opacity:.8}
+
+    /* Card */
+    .card{
+      background:var(--card);
+      border-radius:var(--card-radius);
+      box-shadow:var(--soft-shadow);
+      padding:28px;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute;left:20px;right:20px;top:-10px;
+      height:10px;border-radius:8px 8px 0 0;
+      background:linear-gradient(90deg,#2b59e6 0%,#f6b756 40%,#f08a3a 70%,#8b5cf6 100%);
+    }
+    .card h1{margin:4px 0 8px;font-size:32px;font-weight:800;}
+    .card p.lead{margin:0 0 24px;color:var(--muted);font-weight:500;}
+
+    /* Feature cards */
+    .features{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:20px;}
+    .feature{
+      flex:1 1 260px;min-width:220px;
+      background:#fff;border-radius:12px;
+      border:1px solid rgba(18,32,52,0.06);
+      padding:16px;display:flex;gap:14px;cursor:pointer;
+      align-items:flex-start;transition:.15s ease;
+    }
+    .feature:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(18,32,52,0.05);}
+    .feature .icon{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(180deg,#f4f6fb,#fff);
+      display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(18,32,52,0.05);
+      color:#6b7280;font-weight:700;
+    }
+    .feature h4{margin:2px 0 4px;font-size:16px;}
+    .feature p{margin:0;font-size:13px;color:var(--muted);}
+
+    /* Inputs */
+    label{font-size:13px;font-weight:700;color:#36454f;margin-bottom:6px;display:block;}
+    select,input[type=text],textarea{
+      width:100%;padding:14px 16px;border-radius:10px;
+      border:1px solid rgba(18,32,52,0.06);
+      background:#fbfdff;outline:none;font-size:14px;
+      transition:all .12s ease;
+    }
+    select:focus,input:focus,textarea:focus{
+      border-color:rgba(43,89,230,0.3);
+      box-shadow:0 0 0 3px rgba(43,89,230,0.06);
+    }
+    textarea{min-height:140px;resize:vertical;}
+
+    /* Priority */
+    .pills{display:flex;gap:10px;margin:8px 0 18px;}
+    .pill{
+      padding:8px 14px;border-radius:8px;border:1px solid rgba(18,32,52,0.06);
+      font-weight:700;cursor:pointer;background:#fff;color:#6b7280;
+    }
+    .pill.active{
+      background:linear-gradient(90deg,#2b59e6,#6f8cf6);
+      color:#fff;border:none;box-shadow:0 4px 12px rgba(43,89,230,0.18);
+    }
+    .pill.critical{background:linear-gradient(90deg,#ff6b6b,#ffb88c);color:#fff;border:none;}
+
+    /* Upload box */
+    .upload{
+      border:2px dashed rgba(18,32,52,0.08);
+      border-radius:10px;padding:26px;text-align:center;
+      background:linear-gradient(180deg,#fff,#fbfbff);
+      color:var(--muted);transition:.15s ease;
+    }
+    .upload:hover{border-color:rgba(43,89,230,0.3);}
+    .upload.dragover{border-color:rgba(43,89,230,0.3);background:#f9fbff;}
+    .upload p{margin:6px 0 0;}
+    .upload .small{font-size:13px;color:#b0b7bf;}
+    .upload-preview{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+    .thumb{width:96px;height:64px;border-radius:8px;overflow:hidden;border:1px solid rgba(18,32,52,0.06);}
+    .thumb img{width:100%;height:100%;object-fit:cover;}
+
+    /* Submit */
+    .submit{
+      background:linear-gradient(90deg,#f6b756,#f08a3a);
+      color:#fff;border:none;padding:14px 26px;border-radius:12px;
+      font-weight:800;font-size:16px;cursor:pointer;
+      box-shadow:0 10px 30px rgba(240,138,58,0.18);
+      display:inline-flex;align-items:center;gap:10px;
+      margin-top:20px;
+    }
+
+    /* Floating help */
+    .fab{
+      position:fixed;right:22px;bottom:22px;width:56px;height:56px;
+      border-radius:50%;background:linear-gradient(180deg,#ff9f43,#fb6d3a);
+      color:white;font-weight:700;box-shadow:0 14px 40px rgba(250,120,60,0.18);
+      display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;
+    }
+
+    @media(max-width:600px){.card{padding:20px}}
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg" alt="SpecCon Logo" />
+    </div>
+    <div class="top-actions">
+      <div>CLIENT</div>
+      <div class="user">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 12c2.8 0 5-2.2 5-5s-2.2-5-5-5-5 2.2-5 5 2.2 5 5 5z" fill="#9aa7b8"/><path d="M3 21c0-3.9 3.1-7 7-7h4c3.9 0 7 3.1 7 7v1H3v-1z" fill="#9aa7b8"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page -->
+  <main class="page">
+    <div class="back" onclick="history.back()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="#5b6b78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      BACK TO DASHBOARD
+    </div>
+
+    <section class="card">
+      <h1>Create Support Ticket</h1>
+      <p class="lead">Please provide detailed information to help us assist you effectively.</p>
+
+      <!-- Help options -->
+      <label>WHAT DO YOU NEED HELP WITH?</label>
+      <div class="features">
+        <div class="feature" onclick="selectFeature(this)">
+          <div class="icon">?</div>
+          <div>
+            <h4>Find Support</h4>
+            <p>Get help on how to use a feature</p>
+          </div>
+        </div>
+        <div class="feature" onclick="selectFeature(this)">
+          <div class="icon">!</div>
+          <div>
+            <h4>Report an Error</h4>
+            <p>There is an issue and the system is not working the way it should</p>
+          </div>
+        </div>
+        <div class="feature" onclick="selectFeature(this)">
+          <div class="icon">💡</div>
+          <div>
+            <h4>Make a Suggestion</h4>
+            <p>Share your ideas, make suggestions, be involved</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Priority -->
+      <label>PRIORITY LEVEL</label>
+      <div class="pills">
+        <div class="pill" onclick="setPriority(this)">Low</div>
+        <div class="pill active" onclick="setPriority(this)">Medium</div>
+        <div class="pill" onclick="setPriority(this)">High</div>
+        <div class="pill critical" onclick="setPriority(this)">Critical</div>
+      </div>
+
+      <!-- Form -->
+      <form onsubmit="submitTicket(event)">
+        <label>RELATED FEATURE / MODULE</label>
+        <select required>
+          <option value="">Select a feature or module...</option>
+          <option>Dashboard</option>
+          <option>Ticketing</option>
+          <option>Reports</option>
+        </select>
+
+        <label>SUBJECT / TITLE</label>
+        <input type="text" placeholder="Brief summary of the issue" required>
+
+        <label>DESCRIPTION</label>
+        <textarea placeholder="Please provide detailed information about your request..." required></textarea>
+
+        <label>SCREENSHOT (OPTIONAL)</label>
+        <div id="uploadArea" class="upload" onclick="document.getElementById('fileInput').click()"
+          ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)">
+          <div style="font-size:28px;color:#c7cdd6">⤴</div>
+          <div style="margin-top:8px;font-weight:700;color:#f08a3a">Click to upload</div>
+          <p class="small">or drag and drop — PNG, JPG or GIF (MAX. 5MB)</p>
+          <input id="fileInput" type="file" accept="image/*" style="display:none" onchange="previewFiles(this.files)">
+          <div class="upload-preview" id="preview"></div>
+        </div>
+
+        <button type="submit" class="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z" fill="white"/></svg>
+          Submit Ticket
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <button class="fab" title="Help">?</button>
+
+  <script>
+    function setPriority(el){
+      document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function selectFeature(el){
+      document.querySelectorAll('.feature').forEach(f=>f.style.borderColor='rgba(18,32,52,0.06)');
+      el.style.borderColor='rgba(43,89,230,0.25)';
+    }
+
+    const upload = document.getElementById('uploadArea');
+    const preview = document.getElementById('preview');
+    function dragOver(e){e.preventDefault();upload.classList.add('dragover');}
+    function dragLeave(e){upload.classList.remove('dragover');}
+    function dropFile(e){
+      e.preventDefault();upload.classList.remove('dragover');
+      previewFiles(e.dataTransfer.files);
+    }
+    function previewFiles(files){
+      preview.innerHTML='';
+      Array.from(files).forEach(file=>{
+        if(!file.type.startsWith('image/'))return;
+        const reader=new FileReader();
+        reader.onload=e=>{
+          const div=document.createElement('div');
+          div.className='thumb';
+          div.innerHTML=`<img src="${e.target.result}" />`;
+          preview.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function submitTicket(e){
+      e.preventDefault();
+      alert("Ticket submitted (demo). You can connect this to your ASP.NET backend.");
+    }
+  </script>
+</body>
+</html>
